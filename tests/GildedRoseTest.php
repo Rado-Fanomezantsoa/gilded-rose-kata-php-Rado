@@ -51,6 +51,11 @@ class GildedRoseTest extends TestCase
             'Backstage passes on sell date' => ['Backstage passes to a TAFKAL80ETC concert', 0, 20, -1, 0],
             'Backstage passes after sell date' => ['Backstage passes to a TAFKAL80ETC concert', -1, 20, -2, 0],
             'Backstage passes at maximum quality' => ['Backstage passes to a TAFKAL80ETC concert', 10, 50, 9, 50],
+
+            'Conjured item before sell date' => ['Conjured Mana Cake', 10, 20, 9, 18],
+            'Conjured item on sell date' => ['Conjured Mana Cake', 0, 20, -1, 16],
+            'Conjured item after sell date' => ['Conjured Mana Cake', -1, 20, -2, 16],
+            'Conjured item at zero quality' => ['Conjured Mana Cake', 5, 1, 4, 0],
         ];
     }
 }
