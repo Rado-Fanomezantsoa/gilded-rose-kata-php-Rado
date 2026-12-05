@@ -28,6 +28,24 @@ class GildedRoseTest extends TestCase
         $this->assertSame($expectedQuality, $item->quality);
     }
 
+    public function testRejectsNullInventory(): void
+    {
+        $this->expectException(\NullPointerException::class);
+        new GildedRose(null);
+    }
+
+    public function testRejectsNullItem(): void
+    {
+        $this->expectException(\NullPointerException::class);
+        new GildedRose([null]);
+    }
+
+    public function testRejectsUnnamedItem(): void
+    {
+        $this->expectException(\NullPointerException::class);
+        new GildedRose([new Item('', 10, 20)]);
+    }
+
     public function characterizationCases(): array
     {
         return [

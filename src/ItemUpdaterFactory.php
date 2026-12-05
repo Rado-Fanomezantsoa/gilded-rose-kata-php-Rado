@@ -14,14 +14,14 @@ final class ItemUpdaterFactory
     public function forItem(Item $item): ItemUpdater
     {
         if (str_starts_with($item->name, self::CONJURED)) {
-            return new ConjuredItemUpdater();
+            return new DegradingItemUpdater(2);
         }
 
         return match ($item->name) {
             self::AGED_BRIE => new AgedBrieUpdater(),
             self::BACKSTAGE_PASSES => new BackstagePassesUpdater(),
             self::SULFURAS => new SulfurasUpdater(),
-            default => new NormalItemUpdater(),
+            default => new DegradingItemUpdater(1),
         };
     }
 }

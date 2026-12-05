@@ -4,17 +4,22 @@ declare(strict_types=1);
 
 namespace GildedRose;
 
-final class ConjuredItemUpdater extends BaseItemUpdater
+final class DegradingItemUpdater extends BaseItemUpdater
 {
+    public function __construct(
+        private int $dailyRate
+    ) {
+    }
+
     protected function updateDailyQuality(Item $item): void
     {
-        $this->decreaseQualityBy($item, 2);
+        $this->decreaseQualityBy($item, $this->dailyRate);
     }
 
     protected function updateExpiredQuality(Item $item): void
     {
         if ($this->isExpired($item)) {
-            $this->decreaseQualityBy($item, 2);
+            $this->decreaseQualityBy($item, $this->dailyRate);
         }
     }
 

@@ -66,6 +66,14 @@ php .\fixtures\texttest_fixture.php 10
 
 Change **10** to the required days.
 
+## Refactoring Notes
+
+- `GildedRose` delegates each item update to an `ItemUpdater` selected by `ItemUpdaterFactory`.
+- `BaseItemUpdater` owns the shared template: update quality, decrease sell-in, then apply expired quality rules.
+- `DegradingItemUpdater` parameterizes normal and Conjured degradation rates.
+- Null inventories, null items, and unnamed items are rejected during `GildedRose` construction.
+- `Item.php` remains unchanged.
+
 ## Testing
 
 PHPUnit is configured for testing, a composer script has been provided. To run the unit tests, from the root of the PHP
