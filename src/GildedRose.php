@@ -6,6 +6,12 @@ namespace GildedRose;
 
 final class GildedRose
 {
+    private const AGED_BRIE = 'Aged Brie';
+    private const BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert';
+    private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+    private const MIN_QUALITY = 0;
+    private const MAX_QUALITY = 50;
+
     /**
      * @param Item[] $items
      */
@@ -17,51 +23,79 @@ final class GildedRose
     public function updateQuality(): void
     {
         foreach ($this->items as $item) {
-            if ($item->name != 'Aged Brie' and $item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-                if ($item->quality > 0) {
-                    if ($item->name != 'Sulfuras, Hand of Ragnaros') {
-                        $item->quality = $item->quality - 1;
+            if (!$this->isAgedBrie($item) && !$this->isBackstagePass($item)) {
+                if ($item->quality > self::MIN_QUALITY) {
+                    if (!$this->isSulfuras($item)) {
+                        $this->decreaseQuality($item);
                     }
                 }
             } else {
-                if ($item->quality < 50) {
-                    $item->quality = $item->quality + 1;
-                    if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
+                if ($item->quality < self::MAX_QUALITY) {
+                    $this->increaseQuality($item);
+                    if ($this->isBackstagePass($item)) {
                         if ($item->sellIn < 11) {
-                            if ($item->quality < 50) {
-                                $item->quality = $item->quality + 1;
-                            }
+                            $this->increaseQuality($item);
                         }
                         if ($item->sellIn < 6) {
-                            if ($item->quality < 50) {
-                                $item->quality = $item->quality + 1;
-                            }
+                            $this->increaseQuality($item);
                         }
                     }
                 }
             }
 
-            if ($item->name != 'Sulfuras, Hand of Ragnaros') {
+            if (!$this->isSulfuras($item)) {
                 $item->sellIn = $item->sellIn - 1;
             }
 
-            if ($item->sellIn < 0) {
-                if ($item->name != 'Aged Brie') {
-                    if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-                        if ($item->quality > 0) {
-                            if ($item->name != 'Sulfuras, Hand of Ragnaros') {
-                                $item->quality = $item->quality - 1;
+            if ($this->isExpired($item)) {
+                if (!$this->isAgedBrie($item)) {
+                    if (!$this->isBackstagePass($item)) {
+                        if ($item->quality > self::MIN_QUALITY) {
+                            if (!$this->isSulfuras($item)) {
+                                $this->decreaseQuality($item);
                             }
                         }
                     } else {
-                        $item->quality = $item->quality - $item->quality;
+                        $item->quality = self::MIN_QUALITY;
                     }
                 } else {
-                    if ($item->quality < 50) {
-                        $item->quality = $item->quality + 1;
-                    }
+                    $this->increaseQuality($item);
                 }
             }
         }
+    }
+
+    private function isAgedBrie(Item $item): bool
+    {
+        return $item->name === self::AGED_BRIE;
+    }
+
+    private function isBackstagePass(Item $item): bool
+    {
+        return $item->name === self::BACKSTAGE_PASS;
+    }
+
+    private function isSulfuras(Item $item): bool
+    {
+        return $item->name === self::SULFURAS;
+    }
+
+    private function increaseQuality(Item $item): void
+    {
+        if ($item->quality < self::MAX_QUALITY) {
+            $item->quality++;
+        }
+    }
+
+    private function decreaseQuality(Item $item): void
+    {
+        if ($item->quality > self::MIN_QUALITY) {
+            $item->quality--;
+        }
+    }
+
+    private function isExpired(Item $item): bool
+    {
+        return $item->sellIn < 0;
     }
 }
